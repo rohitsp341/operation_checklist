@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Face API Test</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, .08);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .preview {
+            max-width: 250px;
+            max-height: 250px;
+            margin-top: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .status {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 7px;
+            display: none;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* ============================================================
+           PAGINATION
+           ============================================================ */
+
+        .pagination-controls {
+            display: none;
+            margin-top: 15px;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .page-info {
+            min-width: 120px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* ============================================================
+           SEARCH & DIRECTORY STYLES
+           ============================================================ */
+
+        .search-box-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .search-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn-success {
+            background: #16a34a;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn-secondary {
+            background: #4b5563;
+        }
+
+        .btn-secondary:hover {
+            background: #374151;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #374151;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            font-size: 13px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .stat-badge {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        .stat-badge strong {
+            color: #0f172a;
+        }
+
+        .progress-bar-container {
+            display: none;
+            margin: 15px 0;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 10px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: #2563eb;
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .emp-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            text-align: left;
+            background: white;
+        }
+
+        .emp-table th {
+            background: #f8fafc;
+            padding: 12px 14px;
+            font-weight: 600;
+            color: #334155;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .emp-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+            vertical-align: middle;
+        }
+
+        .emp-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .emp-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0284c7;
+            font-weight: 700;
+            font-family: monospace;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .code-id {
+            font-family: monospace;
+            font-size: 12px;
+            color: #64748b;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+            margin-left: 6px;
+            font-family: sans-serif;
+            transition: all 0.15s ease;
+        }
+
+        .copy-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .details-wrapper {
+            margin-top: 20px;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 15px;
+        }
+
+        .details-wrapper summary {
+            cursor: pointer;
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: 600;
+            user-select: none;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Face API Test</h1>
+
+
+    <!-- ============================================================
+         REGISTER EMPLOYEE
+         ============================================================ -->
+
+    <div class="card">
+
+        <h2>Register Employee</h2>
+
+        <label>Employee Code</label>
+
+        <input
+            type="text"
+            id="employeeCode"
+            placeholder="EMP001"
+        >
+
+        <label>Face Image</label>
+
+        <input
+            type="file"
+            id="registerImage"
+            accept="image/jpeg,image/jpg"
+        >
+
+        <img
+            id="registerPreview"
+            class="preview"
+        >
+
+        <br><br>
+
+        <button onclick="registerEmployee()">
+            Register Employee
+        </button>
+
+        <div
+            id="registerStatus"
+            class="status"
+        ></div>
+
+        <pre id="registerResult">Waiting...</pre>
+
+    </div>
+
+
+    <!-- ============================================================
+         FACE SWIPE
+         ============================================================ -->
+
+    <div class="card">
+
+        <h2>Face Swipe</h2>
+
+        <label>Swipe Image</label>
+
+        <input
+            type="file"
+            id="swipeImage"
+            accept="image/jpeg,image/jpg"
+        >
+
+        <img
+            id="swipePreview"
+            class="preview"
+        >
+
+        <br><br>
+
+        <button onclick="swipeFace()">
+            Test Swipe
+        </button>
+
+        <div
+            id="swipeStatus"
+            class="status"
+        ></div>
+
+        <pre id="swipeResult">Waiting...</pre>
+
+    </div>
+
+
+    <!-- ============================================================
+         EMPLOYEE DIRECTORY & SEARCH
+         ============================================================ -->
+
+    <div class="card">
+
+        <h2>Employee Face Directory & Search</h2>
+
+        <p style="color: #64748b; font-size: 14px; margin-top: -5px; margin-bottom: 18px; line-height: 1.5;">
+            Fetch all registered face records from AWS Rekognition and search quickly through Employee Codes.
+        </p>
+
+        <!-- Actions -->
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+            <button id="fetchAllBtn" class="btn-success" onclick="fetchAllEmployees()">
+                Fetch All Employees (All Batches)
+            </button>
+
+            <button id="getSinglePageBtn" class="btn-outline" onclick="startFacesPagination()">
+                Get Faces (Single Page)
+            </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="fetchProgressBar" class="progress-bar-container">
+            <div id="fetchProgressBarFill" class="progress-bar-fill"></div>
+        </div>
+
+        <!-- Status Box -->
+        <div id="facesStatus" class="status"></div>
+
+        <!-- Search Bar -->
+        <div class="search-box-wrapper">
+            <input
+                type="text"
+                id="searchEmpCode"
+                class="search-input"
+                placeholder="Search by Employee Code (e.g. 26994)..."
+                oninput="handleSearchInput()"
+                onkeydown="if(event.key === 'Enter') executeSearch()"
+            >
+
+            <button onclick="executeSearch()">
+                Search
+            </button>
+
+            <button class="btn-outline" onclick="clearSearch()">
+                Clear
+            </button>
+        </div>
+
+        <!-- Stats Counter -->
+        <div id="statsBar" class="stats-bar" style="display: none;">
+            <span class="stat-badge">Total Loaded Faces: <strong id="totalFacesCount">0</strong></span>
+            <span class="stat-badge">Unique Employees: <strong id="uniqueEmpCount">0</strong></span>
+            <span class="stat-badge">Showing: <strong id="showingFacesCount">0</strong></span>
+        </div>
+
+        <!-- Employees Table -->
+        <div id="tableContainer" class="table-responsive" style="display: none;">
+            <table class="emp-table">
+                <thead>
+                    <tr>
+                        <th style="width: 45px;">#</th>
+                        <th>Employee Code</th>
+                        <th>Face ID</th>
+                        <th>Confidence</th>
+                        <th>Image ID</th>
+                    </tr>
+                </thead>
+                <tbody id="employeesTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Table Display Controls / Pagination -->
+        <div
+            id="tableControls"
+            class="pagination-controls"
+            style="justify-content: space-between; flex-wrap: wrap;"
+        >
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 13px; color: #4b5563;">Rows per page:</span>
+                <select
+                    id="pageSizeSelect"
+                    onchange="changeTablePageSize(this.value)"
+                    style="padding: 4px 8px; border-radius: 5px; border: 1px solid #cbd5e1; font-size: 13px;"
+                >
+                    <option value="25">25</option>
+                    <option value="50" selected>50</option>
+                    <option value="100">100</option>
+                    <option value="all">All</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <button
+                    id="tablePrevBtn"
+                    class="btn-sm btn-outline"
+                    onclick="previousTablePage()"
+                >
+                    Previous
+                </button>
+
+                <span
+                    id="tablePageInfo"
+                    class="page-info"
+                    style="font-size: 13px;"
+                >
+                    Page 1
+                </span>
+
+                <button
+                    id="tableNextBtn"
+                    class="btn-sm btn-outline"
+                    onclick="nextTablePage()"
+                >
+                    Next
+                </button>
+            </div>
+        </div>
+
+        <!-- Single Page API Pagination Controls -->
+        <div
+            id="paginationControls"
+            class="pagination-controls"
+        >
+            <button
+                id="prevPageButton"
+                onclick="previousFacesPage()"
+            >
+                Previous Page
+            </button>
+
+            <span
+                id="pageInfo"
+                class="page-info"
+            >
+                Page 1
+            </span>
+
+            <button
+                id="nextPageButton"
+                onclick="nextFacesPage()"
+            >
+                Next Page
+            </button>
+        </div>
+
+        <!-- Collapsible Raw JSON -->
+        <details class="details-wrapper">
+            <summary>View Raw API JSON</summary>
+            <pre id="facesResult" style="margin-top: 10px;">Waiting...</pre>
+        </details>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+    // ============================================================
+    // API GATEWAY URL
+    // ============================================================
+
+    const API_URL =
+        "https://tqxazssoz8.execute-api.ap-south-1.amazonaws.com";
+
+
+    // ============================================================
+    // FACES PAGINATION SETTINGS
+    // ============================================================
+
+    /*
+     * Rekognition ListFaces supports up to 100.
+     *
+     * 50 is a reasonable page size for testing.
+     *
+     * You can change this to 100 if required.
+     */
+
+    const FACES_PAGE_SIZE = 50;
+
+
+    /*
+     * Current page number.
+     */
+
+    let currentFacesPage = 1;
+
+
+    /*
+     * NextToken returned by the current API response.
+     *
+     * Example:
+     *
+     * Page 1 -> ABC
+     * Page 2 -> XYZ
+     * Page 3 -> null
+     */
+
+    let nextFacesToken = null;
+
+
+    /*
+     * Stores the token required to load each page.
+     *
+     * Page 1:
+     *     null
+     *
+     * Page 2:
+     *     token returned from page 1
+     *
+     * Page 3:
+     *     token returned from page 2
+     */
+
+    const facesPageTokens = {
+        1: null
+    };
+
+
+    // ============================================================
+    // EMPLOYEE DIRECTORY & SEARCH STATE
+    // ============================================================
+
+    let allFacesList = [];
+    let filteredFacesList = [];
+    let isFetchingAll = false;
+    let tableCurrentPage = 1;
+    let tablePageSize = "50";
+    let searchDebounceTimer = null;
+
+
+    // ============================================================
+    // IMAGE PREVIEW - REGISTER
+    // ============================================================
+
+    document
+        .getElementById("registerImage")
+        .addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const preview =
+                document.getElementById(
+                    "registerPreview"
+                );
+
+            preview.src =
+                URL.createObjectURL(file);
+
+            preview.style.display =
+                "block";
+
+        });
+
+
+    // ============================================================
+    // IMAGE PREVIEW - SWIPE
+    // ============================================================
+
+    document
+        .getElementById("swipeImage")
+        .addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const preview =
+                document.getElementById(
+                    "swipePreview"
+                );
+
+            preview.src =
+                URL.createObjectURL(file);
+
+            preview.style.display =
+                "block";
+
+        });
+
+
+    // ============================================================
+    // REGISTER EMPLOYEE
+    // ============================================================
+
+    async function registerEmployee() {
+
+        const employeeCode =
+            document
+                .getElementById("employeeCode")
+                .value
+                .trim();
+
+
+        const file =
+            document
+                .getElementById("registerImage")
+                .files[0];
+
+
+        const result =
+            document.getElementById(
+                "registerResult"
+            );
+
+
+        const status =
+            document.getElementById(
+                "registerStatus"
+            );
+
+
+        // --------------------------------------------------------
+        // VALIDATION
+        // --------------------------------------------------------
+
+        if (!employeeCode) {
+
+            showStatus(
+                status,
+                "Enter employee code",
+                "error"
+            );
+
+            return;
+        }
+
+
+        if (!file) {
+
+            showStatus(
+                status,
+                "Select a JPEG image",
+                "error"
+            );
+
+            return;
+        }
+
+
+        result.textContent =
+            "Registering...";
+
+
+        showStatus(
+            status,
+            "Sending image to AWS Rekognition...",
+            "info"
+        );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_URL}/employees/${encodeURIComponent(employeeCode)}`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "image/jpeg"
+                        },
+
+                        body: file
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            result.textContent =
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                );
+
+
+            if (response.ok) {
+
+                showStatus(
+                    status,
+                    "Employee registered successfully",
+                    "success"
+                );
+
+            } else {
+
+                showStatus(
+                    status,
+                    "Registration failed",
+                    "error"
+                );
+
+            }
+
+
+        } catch (error) {
+
+            console.error(error);
+
+
+            result.textContent =
+                error.stack ||
+                error.message;
+
+
+            showStatus(
+                status,
+                "API request failed",
+                "error"
+            );
+
+        }
+
+    }
+
+
+    // ============================================================
+    // SWIPE
+    // ============================================================
+
+    async function swipeFace() {
+
+        const file =
+            document
+                .getElementById("swipeImage")
+                .files[0];
+
+
+        const result =
+            document.getElementById(
+                "swipeResult"
+            );
+
+
+        const status =
+            document.getElementById(
+                "swipeStatus"
+            );
+
+
+        if (!file) {
+
+            showStatus(
+                status,
+                "Select a JPEG image",
+                "error"
+            );
+
+            return;
+        }
+
+
+        result.textContent =
+            "Recognizing face...";
+
+
+        showStatus(
+            status,
+            "Sending image to Rekognition...",
+            "info"
+        );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_URL}/swipe`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "image/jpeg"
+                        },
+
+                        body: file
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            result.textContent =
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                );
+
+
+            if (
+                response.ok &&
+                data.recognized === true
+            ) {
+
+                showStatus(
+                    status,
+                    `Recognized: ${data.employeeCode} (${Number(data.similarity).toFixed(2)}%)`,
+                    "success"
+                );
+
+            } else {
+
+                showStatus(
+                    status,
+                    "Face not recognized",
+                    "error"
+                );
+
+            }
+
+
+        } catch (error) {
+
+            console.error(error);
+
+
+            result.textContent =
+                error.stack ||
+                error.message;
+
+
+            showStatus(
+                status,
+                "API request failed",
+                "error"
+            );
+
+        }
+
+    }
+
+
+    // ============================================================
+    // START FACES PAGINATION
+    // ============================================================
+
+    function startFacesPagination() {
+
+        /*
+         * Reset everything when user clicks
+         * "Get Faces".
+         */
+
+        currentFacesPage = 1;
+
+        nextFacesToken = null;
+
+
+        /*
+         * Clear previous token history.
+         */
+
+        Object.keys(
+            facesPageTokens
+        ).forEach(key => {
+
+            delete facesPageTokens[key];
+
+        });
+
+
+        /*
+         * Page 1 never needs a token.
+         */
+
+        facesPageTokens[1] = null;
+
+
+        /*
+         * Clear search input when switching to single page mode
+         */
+        const searchInput = document.getElementById("searchEmpCode");
+        if (searchInput) searchInput.value = "";
+
+        /*
+         * Load first page.
+         */
+
+        listFaces(1);
+
+    }
+
+
+    // ============================================================
+    // LIST FACES
+    // ============================================================
+
+    async function listFaces(page = 1) {
+
+        const result =
+            document.getElementById(
+                "facesResult"
+            );
+
+
+        const controls =
+            document.getElementById(
+                "paginationControls"
+            );
+
+
+        const previousButton =
+            document.getElementById(
+                "prevPageButton"
+            );
+
+
+        const nextButton =
+            document.getElementById(
+                "nextPageButton"
+            );
+
+
+        const pageInfo =
+            document.getElementById(
+                "pageInfo"
+            );
+
+
+        /*
+         * Show loading.
+         */
+
+        result.textContent =
+            `Loading page ${page}...`;
+
+
+        /*
+         * Disable buttons while loading.
+         *
+         * This prevents users from clicking
+         * multiple times while API is running.
+         */
+
+        previousButton.disabled =
+            true;
+
+        nextButton.disabled =
+            true;
+
+
+        try {
+
+            // ====================================================
+            // GET TOKEN FOR THIS PAGE
+            // ====================================================
+
+            const token =
+                facesPageTokens[page] || null;
+
+
+            // ====================================================
+            // BUILD URL
+            // ====================================================
+
+            let url =
+                `${API_URL}/faces?maxResults=${FACES_PAGE_SIZE}`;
+
+
+            /*
+             * Only page 2+ gets nextToken.
+             *
+             * Page 1:
+             *
+             * /faces?maxResults=50
+             *
+             * Page 2:
+             *
+             * /faces?maxResults=50&nextToken=ABC
+             */
+
+            if (token) {
+
+                url +=
+                    `&nextToken=${encodeURIComponent(token)}`;
+
+            }
+
+
+            console.log(
+                "Loading faces page:",
+                page
+            );
+
+
+            console.log(
+                "Request URL:",
+                url
+            );
+
+
+            // ====================================================
+            // API REQUEST
+            // ====================================================
+
+            const response =
+                await fetch(url);
+
+
+            // ====================================================
+            // READ JSON
+            // ====================================================
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "Faces API response:",
+                data
+            );
+
+
+            // ====================================================
+            // ERROR
+            // ====================================================
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message ||
+                    data.error ||
+                    "Failed to load faces"
+                );
+
+            }
+
+
+            // ====================================================
+            // GET FACES
+            // ====================================================
+
+            const faces =
+                Array.isArray(data.faces)
+                    ? data.faces
+                    : [];
+
+
+            // ====================================================
+            // GET NEXT TOKEN
+            // ====================================================
+
+            nextFacesToken =
+                data.nextToken ||
+                null;
+
+
+            // ====================================================
+            // SAVE TOKEN FOR NEXT PAGE
+            // ====================================================
+
+            /*
+             * If current response has a token,
+             * save it against the next page.
+             *
+             * Example:
+             *
+             * Page 1 response:
+             *
+             * nextToken = ABC
+             *
+             * Save:
+             *
+             * facesPageTokens[2] = ABC
+             */
+
+            if (nextFacesToken) {
+
+                facesPageTokens[page + 1] =
+                    nextFacesToken;
+
+            }
+
+
+            // ====================================================
+            // UPDATE CURRENT PAGE
+            // ====================================================
+
+            currentFacesPage =
+                page;
+
+
+            // ====================================================
+            // DISPLAY RESPONSE
+            // ====================================================
+
+            result.textContent =
+                JSON.stringify(
+                    {
+                        page: currentFacesPage,
+                        count: faces.length,
+                        hasNextPage:
+                            !!nextFacesToken,
+                        faces: faces
+                    },
+                    null,
+                    2
+                );
+
+
+            // ====================================================
+            // SHOW PAGINATION & SYNC DIRECTORY
+            // ====================================================
+
+            controls.style.display =
+                "flex";
+
+            if (document.getElementById("tableControls")) {
+                document.getElementById("tableControls").style.display = "none";
+            }
+
+            allFacesList = faces;
+            applySearchFilter();
+
+            pageInfo.textContent =
+                `Page ${currentFacesPage} (${faces.length} faces)`;
+
+            const statusEl = document.getElementById("facesStatus");
+            if (statusEl) {
+                showStatus(statusEl, `Loaded Page ${currentFacesPage} (${faces.length} faces)`, "success");
+            }
+
+
+            // ====================================================
+            // PREVIOUS BUTTON
+            // ====================================================
+
+            previousButton.disabled =
+                currentFacesPage <= 1;
+
+
+            // ====================================================
+            // NEXT BUTTON
+            // ====================================================
+
+            /*
+             * If Lambda returns nextToken:
+             *
+             *     Next enabled
+             *
+             * If nextToken is null:
+             *
+             *     Next disabled
+             */
+
+            nextButton.disabled =
+                !nextFacesToken;
+
+
+        } catch (error) {
+
+            console.error(
+                "List faces error:",
+                error
+            );
+
+
+            result.textContent =
+                error.stack ||
+                error.message;
+
+            const statusEl = document.getElementById("facesStatus");
+            if (statusEl) {
+                showStatus(statusEl, `Error loading faces: ${error.message}`, "error");
+            }
+
+
+            controls.style.display =
+                "flex";
+
+
+            previousButton.disabled =
+                currentFacesPage <= 1;
+
+
+            nextButton.disabled =
+                true;
+
+        }
+
+    }
+
+
+    // ============================================================
+    // NEXT PAGE
+    // ============================================================
+
+    function nextFacesPage() {
+
+        /*
+         * Don't continue if Lambda did not
+         * return a nextToken.
+         */
+
+        if (!nextFacesToken) {
+
+            console.log(
+                "No next page"
+            );
+
+            return;
+
+        }
+
+
+        const nextPage =
+            currentFacesPage + 1;
+
+
+        /*
+         * Make sure we actually have
+         * the token for the requested page.
+         */
+
+        if (!facesPageTokens[nextPage]) {
+
+            console.error(
+                "Missing token for page:",
+                nextPage
+            );
+
+            return;
+
+        }
+
+
+        listFaces(nextPage);
+
+    }
+
+
+    // ============================================================
+    // PREVIOUS PAGE
+    // ============================================================
+
+    function previousFacesPage() {
+
+        if (currentFacesPage <= 1) {
+
+            return;
+
+        }
+
+
+        const previousPage =
+            currentFacesPage - 1;
+
+
+        /*
+         * The token was saved when we
+         * originally loaded that page.
+         */
+
+        listFaces(previousPage);
+
+    }
+
+
+    // ============================================================
+    // STATUS MESSAGE
+    // ============================================================
+
+    function showStatus(
+        element,
+        message,
+        type
+    ) {
+
+        element.textContent =
+            message;
+
+
+        element.className =
+            `status ${type}`;
+
+
+        element.style.display =
+            "block";
+
+    }
+
+
+    // ============================================================
+    // FETCH ALL EMPLOYEES
+    // ============================================================
+
+    async function fetchAllEmployees() {
+
+        if (isFetchingAll) {
+            return;
+        }
+
+        isFetchingAll = true;
+
+        const fetchAllBtn = document.getElementById("fetchAllBtn");
+        const singleBtn = document.getElementById("getSinglePageBtn");
+        const status = document.getElementById("facesStatus");
+        const progressBar = document.getElementById("fetchProgressBar");
+        const progressFill = document.getElementById("fetchProgressBarFill");
+        const result = document.getElementById("facesResult");
+        const singlePageControls = document.getElementById("paginationControls");
+
+        fetchAllBtn.disabled = true;
+        if (singleBtn) singleBtn.disabled = true;
+        if (singlePageControls) singlePageControls.style.display = "none";
+        progressBar.style.display = "block";
+        progressFill.style.width = "5%";
+
+        showStatus(status, "Initiating fetch of all employee faces from AWS Rekognition...", "info");
+
+        allFacesList = [];
+        let token = null;
+        let batch = 1;
+        const batchSize = 100;
+
+        try {
+
+            do {
+                showStatus(
+                    status,
+                    `Fetching batch ${batch}... (${allFacesList.length} faces collected so far)`,
+                    "info"
+                );
+
+                let url = `${API_URL}/faces?maxResults=${batchSize}`;
+                if (token) {
+                    url += `&nextToken=${encodeURIComponent(token)}`;
+                }
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || data.error || "Failed to fetch faces from AWS");
+                }
+
+                const faces = Array.isArray(data.faces) ? data.faces : [];
+                allFacesList = allFacesList.concat(faces);
+                token = data.nextToken || null;
+
+                // Animate progress bar smoothly
+                const pct = token ? Math.min(95, batch * 10) : 100;
+                progressFill.style.width = `${pct}%`;
+                batch++;
+
+            } while (token);
+
+            progressFill.style.width = "100%";
+            setTimeout(() => {
+                progressBar.style.display = "none";
+            }, 800);
+
+            const uniqueCount = getUniqueEmployeeCount(allFacesList);
+            showStatus(
+                status,
+                `Successfully fetched all ${allFacesList.length} registered face records across ${uniqueCount} unique employees!`,
+                "success"
+            );
+
+            // Update raw JSON
+            result.textContent = JSON.stringify(
+                {
+                    totalFaces: allFacesList.length,
+                    uniqueEmployees: uniqueCount,
+                    faces: allFacesList
+                },
+                null,
+                2
+            );
+
+            // Filter and render table
+            applySearchFilter();
+
+        } catch (error) {
+
+            console.error("fetchAllEmployees error:", error);
+            showStatus(status, `Failed to fetch employees: ${error.message}`, "error");
+            result.textContent = error.stack || error.message;
+            progressBar.style.display = "none";
+
+        } finally {
+
+            isFetchingAll = false;
+            fetchAllBtn.disabled = false;
+            if (singleBtn) singleBtn.disabled = false;
+
+        }
+
+    }
+
+
+    // ============================================================
+    // SEARCH & FILTER EMPLOYEES
+    // ============================================================
+
+    function handleSearchInput() {
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+            executeSearch();
+        }, 250);
+    }
+
+    function executeSearch() {
+        if (allFacesList.length === 0) {
+            fetchAllEmployees();
+            return;
+        }
+        applySearchFilter();
+    }
+
+    function clearSearch() {
+        const input = document.getElementById("searchEmpCode");
+        if (input) {
+            input.value = "";
+        }
+        applySearchFilter();
+    }
+
+    function applySearchFilter() {
+        const input = document.getElementById("searchEmpCode");
+        const query = input ? input.value.trim().toLowerCase() : "";
+
+        if (!query) {
+            filteredFacesList = allFacesList.slice();
+        } else {
+            filteredFacesList = allFacesList.filter(item => {
+                const code = String(item.employeeCode || "").toLowerCase();
+                return code.includes(query);
+            });
+        }
+
+        tableCurrentPage = 1;
+        updateStatsBar();
+        renderEmployeesTable();
+    }
+
+    function updateStatsBar() {
+        const statsBar = document.getElementById("statsBar");
+        if (allFacesList.length === 0) {
+            statsBar.style.display = "none";
+            return;
+        }
+
+        statsBar.style.display = "flex";
+        document.getElementById("totalFacesCount").textContent = allFacesList.length;
+        document.getElementById("uniqueEmpCount").textContent = getUniqueEmployeeCount(allFacesList);
+        document.getElementById("showingFacesCount").textContent = filteredFacesList.length;
+    }
+
+    function getUniqueEmployeeCount(faces) {
+        const set = new Set();
+        faces.forEach(f => {
+            if (f.employeeCode) set.add(String(f.employeeCode));
+        });
+        return set.size;
+    }
+
+
+    // ============================================================
+    // RENDER EMPLOYEES TABLE & PAGINATION
+    // ============================================================
+
+    function renderEmployeesTable() {
+        const tableContainer = document.getElementById("tableContainer");
+        const tableBody = document.getElementById("employeesTableBody");
+        const tableControls = document.getElementById("tableControls");
+
+        if (allFacesList.length === 0 && filteredFacesList.length === 0) {
+            tableContainer.style.display = "none";
+            tableControls.style.display = "none";
+            return;
+        }
+
+        tableContainer.style.display = "block";
+
+        if (filteredFacesList.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 35px 20px; color: #64748b; font-size: 14px;">
+                        No employees found matching employee code.
+                    </td>
+                </tr>
+            `;
+            tableControls.style.display = "none";
+            return;
+        }
+
+        const totalItems = filteredFacesList.length;
+        let pageItems = filteredFacesList;
+        let startIndex = 0;
+
+        if (tablePageSize !== "all") {
+            const pageSize = parseInt(tablePageSize, 10);
+            const totalPages = Math.ceil(totalItems / pageSize) || 1;
+
+            if (tableCurrentPage > totalPages) tableCurrentPage = totalPages;
+            if (tableCurrentPage < 1) tableCurrentPage = 1;
+
+            startIndex = (tableCurrentPage - 1) * pageSize;
+            pageItems = filteredFacesList.slice(startIndex, startIndex + pageSize);
+
+            tableControls.style.display = "flex";
+            document.getElementById("tablePageInfo").textContent =
+                `Page ${tableCurrentPage} of ${totalPages} (${totalItems} items)`;
+
+            document.getElementById("tablePrevBtn").disabled = tableCurrentPage <= 1;
+            document.getElementById("tableNextBtn").disabled = tableCurrentPage >= totalPages;
+        } else {
+            tableControls.style.display = "none";
+        }
+
+        tableBody.innerHTML = pageItems.map((item, idx) => {
+            const rowNumber = startIndex + idx + 1;
+            const empCode = escapeHtml(item.employeeCode || "N/A");
+            const faceId = escapeHtml(item.faceId || "N/A");
+            const imageId = escapeHtml(item.imageId || "N/A");
+            const confidence = typeof item.confidence === "number"
+                ? item.confidence.toFixed(2) + "%"
+                : "N/A";
+
+            return `
+                <tr>
+                    <td style="color: #94a3b8; font-weight: bold;">${rowNumber}</td>
+                    <td>
+                        <span class="emp-badge">${empCode}</span>
+                    </td>
+                    <td>
+                        <span class="code-id">${faceId}</span>
+                        <button class="copy-btn" onclick="copyToClipboard('${faceId}', this)">Copy</button>
+                    </td>
+                    <td>
+                        <span style="font-weight: 600; color: #166534;">${confidence}</span>
+                    </td>
+                    <td>
+                        <span class="code-id">${imageId}</span>
+                        <button class="copy-btn" onclick="copyToClipboard('${imageId}', this)">Copy</button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function changeTablePageSize(value) {
+        tablePageSize = value;
+        tableCurrentPage = 1;
+        renderEmployeesTable();
+    }
+
+    function previousTablePage() {
+        if (tableCurrentPage > 1) {
+            tableCurrentPage--;
+            renderEmployeesTable();
+        }
+    }
+
+    function nextTablePage() {
+        tableCurrentPage++;
+        renderEmployeesTable();
+    }
+
+
+    // ============================================================
+    // UTILITIES (CLIPBOARD & ESCAPING)
+    // ============================================================
+
+    function copyToClipboard(text, btn) {
+        if (!text || text === "N/A") return;
+
+        function flashSuccess() {
+            const orig = btn.textContent;
+            btn.textContent = "Copied!";
+            btn.style.borderColor = "#16a34a";
+            btn.style.color = "#16a34a";
+            setTimeout(() => {
+                btn.textContent = orig;
+                btn.style.borderColor = "";
+                btn.style.color = "";
+            }, 1400);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(flashSuccess).catch(() => {
+                fallbackCopy(text, flashSuccess);
+            });
+        } else {
+            fallbackCopy(text, flashSuccess);
+        }
+    }
+
+    function fallbackCopy(text, cb) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand("copy");
+            cb();
+        } catch (e) {
+            console.error("Copy failed", e);
+        }
+        document.body.removeChild(textarea);
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+
+</script>
+
+</body>
+
+</html>

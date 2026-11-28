@@ -1,0 +1,19 @@
+Route::post('get_hub_info', [assignHubController::class, 'get_hub_info']);
+
+Route::post('get_client_user_info', [assignHubController::class, 'get_client_user_info']);
+
+Route::post('submit_assign_hub', [assignHubController::class, 'submit_assign_hub']);
+
+Route::post('load_assigned_hub_data', [assignHubController::class, 'load_assigned_hub_data']);
+
+Route::post('get_assign_hub_details', [assignHubController::class, 'get_assign_hub_details']);
+
+Route::post('submit_updated_assign_hub_details', [assignHubController::class, 'submit_updated_assign_hub_details']);
+
+Route::post('load_updated_assign_hub_data', [assignHubController::class, 'load_updated_assign_hub_data']);
+
+Route::post('submit_deleted_assign_hub_details', [assignHubController::class, 'submit_deleted_assign_hub_details']);
+
+Route::post('load_delete_assign_hub_data', [assignHubController::class, 'load_delete_assign_hub_data']);
+
+
