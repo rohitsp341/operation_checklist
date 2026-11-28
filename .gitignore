@@ -14,3 +14,5 @@ yarn-error.log
 /.idea
 /.vscode
 /scratch
+/storage/framework/sessions/*
+!storage/framework/sessions/.gitignore
