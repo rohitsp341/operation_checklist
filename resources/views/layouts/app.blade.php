@@ -305,8 +305,8 @@
             </div>
             <div class="d-flex align-items-center gap-2">
                 <div class="btn-group">
-                    <button class="btn btn-sm btn-outline-primary dropdown-toggle rounded-pill px-3" data-bs-toggle="dropdown">
-                        <i class="bi bi-person-badge me-1"></i> Switch Demo Role
+                    <button class="btn btn-sm btn-outline-primary dropdown-toggle rounded-3 px-2 px-sm-3" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-badge me-1"></i> <span class="d-none d-sm-inline">Switch Demo </span>Role
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                         <li><h6 class="dropdown-header">Login as Test User</h6></li>
@@ -317,12 +317,12 @@
                         <li><a class="dropdown-item" href="{{ route('login.quick', 'staff') }}">Staff (Ramesh)</a></li>
                     </ul>
                 </div>
-                <a href="{{ route('notifications.index') }}" class="btn btn-sm btn-light border position-relative rounded-circle p-2" title="Notifications">
+                <a href="{{ route('notifications.index') }}" class="btn btn-sm btn-light border position-relative rounded-3 p-2" title="Notifications">
                     <i class="bi bi-bell fs-6"></i>
                     <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
                 </a>
                 <div class="dropdown">
-                    <button class="btn btn-sm btn-light border d-flex align-items-center gap-2 rounded-pill px-2 py-1" data-bs-toggle="dropdown">
+                    <button class="btn btn-sm btn-light border d-flex align-items-center gap-2 rounded-3 px-2 py-1" data-bs-toggle="dropdown">
                         <i class="bi bi-person-circle fs-5 text-primary"></i>
                         <span class="small fw-semibold d-none d-md-inline">{{ session('user_name', 'Admin') }}</span>
                         <i class="bi bi-chevron-down small"></i>
